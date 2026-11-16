@@ -1,5 +1,5 @@
 import { CheckSquare, FileSignature, Phone, ShieldAlert } from "lucide-react";
-import { HojaImpresion, Firma } from "@/components/print/hoja-impresion";
+import { HojaImpresion } from "@/components/print/hoja-impresion";
 import { CodigoQR } from "@/components/shared/codigo-qr";
 import { APP } from "@/lib/config";
 import { huellaAbreviada, plazoReingresoTexto, type CertificadoDetalle } from "@/lib/data/certificados";
@@ -82,10 +82,8 @@ export function HojaReceta({ detalle, copia, saltoDePagina }: { detalle: Certifi
 
   const pie = (
     <p>
-      <strong className="text-noche-700">Receta por triplicado:</strong> original para el comercio que expende el producto,
-      duplicado para la empresa aplicadora y triplicado para el asesor técnico. Se archiva digitalmente en SITREPE por un
-      plazo mínimo de {ANIOS_ARCHIVO_RECETA} año. Solo es válida con la firma digital del asesor técnico: verificala con el
-      código QR.
+      <strong className="text-noche-700">Receta por triplicado</strong> · archivada en SITREPE por un mínimo de {ANIOS_ARCHIVO_RECETA}{" "}
+      año · válida solo con la firma digital del asesor (verificala con el QR).
     </p>
   );
 
@@ -101,11 +99,12 @@ export function HojaReceta({ detalle, copia, saltoDePagina }: { detalle: Certifi
       lateral={lateral}
       pie={pie}
       saltoDePagina={saltoDePagina}
-      className="min-h-0 px-5 py-6 sm:min-h-[297mm] sm:px-[16mm] sm:py-[14mm] print:[&>footer]:mt-4"
+      // Al imprimir, letra un punto más chica para que cada copia entre en una A4 (con varios productos, más compacta).
+      className="min-h-0 px-5 py-6 sm:min-h-[297mm] sm:px-[16mm] sm:py-[14mm] print:text-[12px] print:[&>footer]:mt-3"
     >
       {anulada ? <MarcaDeAgua texto="ANULADA" /> : !emitida ? <MarcaDeAgua texto="SIN FIRMA" /> : null}
 
-      <div className="flex flex-col gap-3">
+      <div className={cn("flex flex-col gap-2.5", productos.length > 2 ? "print:gap-1" : "print:gap-2")}>
         <div className="flex items-stretch overflow-hidden rounded-md ring-1 ring-black/10">
           <span className={cn("flex items-center px-3 py-1.5 font-display text-[11px] font-bold tracking-[0.2em] uppercase", estilo.banda)}>
             {datosCopia.etiqueta}
@@ -118,23 +117,23 @@ export function HojaReceta({ detalle, copia, saltoDePagina }: { detalle: Certifi
           </span>
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-5 gap-y-1.5 sm:grid-cols-3 print:grid-cols-3">
-          <Dato label="Fecha de emisión">{c.firmado_at ? formatFecha(c.firmado_at) : "—"}</Dato>
-          <Dato label="Tipo de operación" className="col-span-2">
-            <span className="flex flex-wrap gap-x-4">
-              <span className="inline-flex items-center gap-1">
-                <CheckSquare className="size-3.5 text-azul-700" aria-hidden /> Compra de producto
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <CheckSquare className="size-3.5 text-azul-700" aria-hidden /> Aplicación / Servicio (cert. N.º {c.numero})
-              </span>
-            </span>
-          </Dato>
-        </dl>
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px]">
+          <span>
+            <span className="text-[10px] font-semibold tracking-wide text-noche-500 uppercase">Fecha:</span>{" "}
+            <strong className="font-semibold">{c.firmado_at ? formatFecha(c.firmado_at) : "—"}</strong>
+          </span>
+          <span className="text-[10px] font-semibold tracking-wide text-noche-500 uppercase">Tipo de operación:</span>
+          <span className="inline-flex items-center gap-1">
+            <CheckSquare className="size-3.5 text-azul-700" aria-hidden /> Compra de producto
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <CheckSquare className="size-3.5 text-azul-700" aria-hidden /> Aplicación / Servicio (cert. N.º {c.numero})
+          </span>
+        </p>
 
         <Seccion numero={1} titulo="Empresa solicitante (aplicadora)">
-          <dl className="grid grid-cols-2 gap-x-5 gap-y-1.5 sm:grid-cols-3 print:grid-cols-3">
-            <Dato label="Razón social" className="col-span-2">
+          <dl className="grid grid-cols-2 gap-x-5 gap-y-1.5">
+            <Dato label="Razón social">
               {empresa?.nombre_comercial ?? c.empresa_nombre ?? "—"}
               {empresa?.titular ? <span className="font-normal text-noche-600"> · Titular: {empresa.titular}</span> : null}
             </Dato>
@@ -155,18 +154,16 @@ export function HojaReceta({ detalle, copia, saltoDePagina }: { detalle: Certifi
 
         <Seccion numero={3} titulo="Destino de aplicación">
           <dl className="grid grid-cols-2 gap-x-5 gap-y-1.5 sm:grid-cols-3 print:grid-cols-3">
-            <Dato label="Cliente" className="col-span-2">
+            <Dato label="Cliente">
               {c.cliente ?? "—"}
-              {c.cliente_cuit ? <span className="font-normal text-noche-600"> · CUIT {c.cliente_cuit}</span> : null}
+              {c.cliente_cuit ? <span className="block text-[10.5px] font-normal text-noche-600">CUIT {c.cliente_cuit}</span> : null}
             </Dato>
+            <Dato label="Superficie">{formatSuperficie(c.superficie_m2)}</Dato>
             <Dato label="Fecha del servicio">
               {formatFecha(c.fecha_servicio)} · {formatHora(c.fecha_servicio)} h
             </Dato>
-            <Dato label="Domicilio" className="col-span-2">
-              {c.domicilio ?? "—"}
-            </Dato>
-            <Dato label="Superficie">{formatSuperficie(c.superficie_m2)}</Dato>
-            <Dato label="Rubro" className="col-span-3">
+            <Dato label="Domicilio">{c.domicilio ?? "—"}</Dato>
+            <Dato label="Rubro" className="col-span-2">
               {c.rubro_nombre ?? "—"}
             </Dato>
           </dl>
@@ -218,30 +215,31 @@ export function HojaReceta({ detalle, copia, saltoDePagina }: { detalle: Certifi
         </Seccion>
 
         <Seccion numero={5} titulo="Bioseguridad">
-          <dl className="grid grid-cols-2 gap-x-5 gap-y-1.5 sm:grid-cols-3 print:grid-cols-3">
-            <Dato label="Tiempo de carencia / reingreso">{plazoReingresoTexto(c.plazo_reingreso_horas)}</Dato>
-            <Dato label="Centro toxicológico">
-              <span className="inline-flex items-center gap-1">
-                <Phone className="size-3 text-noche-500" aria-hidden />
-                {toxicologico.telefono}
-              </span>
-            </Dato>
-            <Dato label="Lugar">
-              {toxicologico.nombre}
-              <span className="block text-[10.5px] font-normal text-noche-600">{toxicologico.lugar}</span>
-            </Dato>
-          </dl>
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px]">
+            <span>
+              <span className="text-[10px] font-semibold tracking-wide text-noche-500 uppercase">Carencia / reingreso:</span>{" "}
+              <strong className="font-semibold">{plazoReingresoTexto(c.plazo_reingreso_horas)}</strong>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="text-[10px] font-semibold tracking-wide text-noche-500 uppercase">Centro toxicológico:</span>
+              <Phone className="size-3 text-noche-500" aria-hidden />
+              <strong className="font-semibold">{toxicologico.telefono}</strong> (24 h, ver pie)
+            </span>
+          </p>
         </Seccion>
 
         <Seccion numero={6} titulo="Observaciones">
-          <div className="flex flex-col gap-3 pt-1" aria-hidden>
-            <span className="border-b border-dotted border-noche-300" />
+          <div className="flex flex-col pt-3" aria-hidden>
             <span className="border-b border-dotted border-noche-300" />
           </div>
         </Seccion>
 
         <div className="grid break-inside-avoid items-end gap-6 sm:grid-cols-2 print:grid-cols-2">
-          <Firma titulo="Firma responsable / apoderado" detalle={`Empresa fumigadora · ${empresa?.nombre_comercial ?? ""}`} />
+          <div className="flex flex-col items-center gap-1 pt-8 text-center text-[11px] text-noche-600">
+            <span className="w-full border-t border-noche-400" />
+            <span className="font-semibold text-noche-800">Firma responsable / apoderado</span>
+            <span>Empresa fumigadora · {empresa?.nombre_comercial ?? ""}</span>
+          </div>
           <div className="flex flex-col gap-1.5">
             {emitida && c.firmado_at ? (
               <div className="flex items-start gap-2 rounded-md bg-azul-50 px-2.5 py-1.5 ring-1 ring-azul-100">
@@ -259,6 +257,27 @@ export function HojaReceta({ detalle, copia, saltoDePagina }: { detalle: Certifi
             )}
             <p className="text-center text-[11px] text-noche-600">
               <span className="font-semibold text-noche-800">Firma asesor técnico</span> · {c.tecnico_titulo ?? ""}
+            </p>
+          </div>
+        </div>
+
+        {/* Pie de la receta: Tucumán no tiene centro toxicológico para domisanitarios (indicación de la Dirección). */}
+        <div className="flex break-inside-avoid items-center gap-3 rounded-lg border-2 border-celeste-500 bg-celeste-50 px-3 py-1.5">
+          <div className="flex shrink-0 flex-col items-center leading-none">
+            <span className="font-display text-[20px] font-extrabold tracking-tight text-celeste-700">CNI</span>
+            <span className="mt-0.5 text-[8.5px] font-semibold tracking-wide text-celeste-800 uppercase">Intoxicaciones</span>
+          </div>
+          <div className="min-w-0 flex-1 text-[10px] leading-snug text-noche-800">
+            <p className="font-semibold text-noche-900">
+              En caso de intoxicación:{" "}
+              <span className="nums-tabular font-display text-[14px] font-extrabold whitespace-nowrap text-celeste-800">
+                {toxicologico.telefono}
+              </span>{" "}
+              <span className="font-normal">(gratuita, 24 h) · CNI – Hospital Posadas</span>
+            </p>
+            <p>
+              {toxicologico.nombre}: {toxicologico.servicios.join(" · ").toLowerCase()} · {toxicologico.lugar} ·{" "}
+              {toxicologico.email}
             </p>
           </div>
         </div>

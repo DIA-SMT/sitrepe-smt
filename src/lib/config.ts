@@ -12,11 +12,21 @@ export const APP = {
     domicilio: "San Martín N.º 1009, San Miguel de Tucumán",
     horario: "Lunes a viernes de 8:00 a 13:00",
   },
-  /** Centro toxicológico que figura en la receta domisanitaria (bioseguridad). */
+  /**
+   * Centro toxicológico de la receta domisanitaria (bioseguridad). Tucumán no tiene uno propio para
+   * intoxicaciones con domisanitarios: la Dirección indicó el Centro Nacional de Intoxicaciones.
+   */
   centroToxicologico: {
-    nombre: "Centro Nacional de Intoxicaciones · Hospital Posadas",
+    nombre: "Centro Nacional de Intoxicaciones (CNI) · Hospital Posadas",
     telefono: "0800-333-0160",
-    lugar: "El Palomar, Buenos Aires (atención las 24 h)",
+    lugar: "Hospital Nacional Posadas · 1.er piso, sector D",
+    email: "cni@hospitalposadas.gov.ar",
+    servicios: [
+      "Guardia 24 h, todos los días del año",
+      "Determinaciones toxicológicas",
+      "Asesoramiento a profesionales",
+      "Suministro de antídotos a todo el país",
+    ],
   },
   enlaces: {
     /** Listado oficial de ANMAT: desinfestantes y plaguicidas de venta profesional. */
