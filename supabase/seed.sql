@@ -66,53 +66,8 @@ insert into public.feriados (fecha, descripcion) values
   ('2027-12-25', 'Navidad')
 on conflict (fecha) do nothing;
 
--- Anexo de la Ord. 2681/98: planilla de exigencias según usos y actividades.
--- PROVISORIO: el informe indica que el Anexo debe transcribirse completo y
--- validarse contra el original antes de usarse. Solo están confirmados:
--- Sanidad y Educación mensuales; demoliciones y obras en construcción por única vez.
--- Los demás rubros y periodicidades son una propuesta inicial (validado = false).
-insert into public.rubros (grupo, nombre, periodicidad, validado, descripcion) values
-  ('Comercio', 'Supermercados, hipermercados y autoservicios', 'mensual', false, null),
-  ('Comercio', 'Almacenes, despensas y minimercados', 'bimestral', false, null),
-  ('Comercio', 'Carnicerías, pollerías y pescaderías', 'mensual', false, null),
-  ('Comercio', 'Panaderías, confiterías y fábricas de pastas', 'mensual', false, null),
-  ('Comercio', 'Restaurantes, bares, comedores y rotiserías', 'mensual', false, null),
-  ('Comercio', 'Verdulerías y fruterías', 'bimestral', false, null),
-  ('Comercio', 'Depósitos y distribuidoras de alimentos', 'mensual', false, null),
-  ('Comercio', 'Kioscos y drugstores', 'trimestral', false, null),
-  ('Comercio', 'Comercios no alimenticios y galerías', 'trimestral', false, null),
-  ('Comercio', 'Mercados y ferias', 'mensual', false, null),
-  ('Cultura y esparcimiento', 'Cines, teatros y salas de espectáculos', 'bimestral', false, null),
-  ('Cultura y esparcimiento', 'Salones de fiestas y eventos', 'bimestral', false, null),
-  ('Cultura y esparcimiento', 'Clubes, gimnasios y natatorios', 'bimestral', false, null),
-  ('Cultura y esparcimiento', 'Locales bailables', 'mensual', false, null),
-  ('Cultura y esparcimiento', 'Bibliotecas, museos y centros culturales', 'trimestral', false, null),
-  ('Educación', 'Establecimientos educativos (todos los niveles)', 'mensual', true, 'Confirmado en el informe: Educación es mensual.'),
-  ('Educación', 'Jardines maternales y guarderías', 'mensual', true, 'Confirmado en el informe: Educación es mensual.'),
-  ('Educación', 'Comedores escolares', 'mensual', true, 'Confirmado en el informe: Educación es mensual.'),
-  ('Residencia', 'Hoteles, hostales y alojamientos', 'bimestral', false, null),
-  ('Residencia', 'Edificios de propiedad horizontal (espacios comunes)', 'trimestral', false, null),
-  ('Residencia', 'Pensiones y residencias estudiantiles', 'bimestral', false, null),
-  ('Residencia', 'Viviendas particulares (casos especiales)', 'anual', false, null),
-  ('Sanidad', 'Hospitales, sanatorios y clínicas', 'mensual', true, 'Confirmado en el informe: Sanidad es mensual.'),
-  ('Sanidad', 'Consultorios y centros de salud', 'mensual', true, 'Confirmado en el informe: Sanidad es mensual.'),
-  ('Sanidad', 'Laboratorios de análisis clínicos', 'mensual', true, 'Confirmado en el informe: Sanidad es mensual.'),
-  ('Sanidad', 'Farmacias y droguerías', 'mensual', true, 'Confirmado en el informe: Sanidad es mensual.'),
-  ('Sanidad', 'Geriátricos y residencias de larga estadía', 'mensual', true, 'Confirmado en el informe: Sanidad es mensual.'),
-  ('Sanidad', 'Veterinarias', 'mensual', true, 'Confirmado en el informe: Sanidad es mensual.'),
-  ('Servicios', 'Oficinas, bancos y reparticiones públicas', 'trimestral', false, null),
-  ('Servicios', 'Estaciones de servicio', 'trimestral', false, null),
-  ('Servicios', 'Peluquerías y centros de estética', 'bimestral', false, null),
-  ('Servicios', 'Lavaderos y tintorerías', 'trimestral', false, null),
-  ('Servicios', 'Industrias y talleres', 'bimestral', false, null),
-  ('Servicios', 'Depósitos generales y galpones', 'trimestral', false, null),
-  ('Servicios', 'Demoliciones y obras en construcción (al iniciar los trabajos)', 'unica_vez', true, 'Confirmado en el informe: servicio por única vez al iniciar los trabajos.'),
-  ('Transporte', 'Ómnibus y transporte urbano de pasajeros', 'mensual', false, null),
-  ('Transporte', 'Transporte escolar', 'mensual', false, null),
-  ('Transporte', 'Taxis y remises', 'trimestral', false, null),
-  ('Transporte', 'Transporte de alimentos', 'mensual', false, null),
-  ('Transporte', 'Terminales y estaciones', 'mensual', false, null)
-on conflict (grupo, nombre) do nothing;
+-- Rubros del Anexo de la Ord. 2681/98: los carga la migración 20261203001200_rubros_anexo.sql
+-- (transcripción del original en docs/anexo-ord-2681-98.md).
 
 -- Registro de empresas habilitadas al 17/07/2026 (Anexo II del informe) ------
 -- F = fumigación y desinfección · T = limpieza de tanques.

@@ -135,25 +135,26 @@ begin
   -- Establecimientos de la ciudad.
   for r in
     select * from (values
-      ('Supermercados, hipermercados y autoservicios', array['Supermercado', 'Autoservicio'], 6, true),
-      ('Almacenes, despensas y minimercados', array['Almacén', 'Despensa', 'Minimercado'], 6, false),
-      ('Carnicerías, pollerías y pescaderías', array['Carnicería', 'Pollería'], 5, false),
-      ('Panaderías, confiterías y fábricas de pastas', array['Panadería', 'Confitería'], 5, false),
-      ('Restaurantes, bares, comedores y rotiserías', array['Restaurante', 'Parrilla', 'Bar', 'Rotisería'], 10, true),
-      ('Establecimientos educativos (todos los niveles)', array['Escuela', 'Colegio', 'Instituto'], 8, true),
-      ('Jardines maternales y guarderías', array['Jardín Maternal'], 3, true),
-      ('Hospitales, sanatorios y clínicas', array['Clínica', 'Sanatorio'], 4, true),
-      ('Consultorios y centros de salud', array['Centro Médico', 'Consultorios'], 4, true),
-      ('Farmacias y droguerías', array['Farmacia'], 4, false),
-      ('Geriátricos y residencias de larga estadía', array['Residencia', 'Hogar'], 3, true),
-      ('Hoteles, hostales y alojamientos', array['Hotel', 'Hostel'], 4, true),
-      ('Edificios de propiedad horizontal (espacios comunes)', array['Edificio', 'Consorcio'], 6, true),
-      ('Clubes, gimnasios y natatorios', array['Gimnasio', 'Club'], 4, true),
-      ('Cines, teatros y salas de espectáculos', array['Cine', 'Teatro'], 2, true),
-      ('Oficinas, bancos y reparticiones públicas', array['Oficinas', 'Banco'], 4, true),
+      ('Supermercados, hipermercados y shoppings', array['Supermercado', 'Hipermercado'], 6, true),
+      ('Artículos para gastronomía o alimentación en general', array['Almacén', 'Despensa', 'Minimercado'], 6, false),
+      ('Carnicerías', array['Carnicería', 'Pollería'], 5, false),
+      ('Pizzerías y masas (preparado y venta)', array['Pizzería', 'Confitería'], 5, false),
+      ('Restaurantes, cantinas y bares', array['Restaurante', 'Parrilla', 'Bar', 'Cantina'], 10, true),
+      ('Escuelas y colegios públicos o privados', array['Escuela', 'Colegio', 'Instituto'], 8, true),
+      ('Guarderías infantiles públicas o privadas', array['Jardín Maternal'], 3, true),
+      ('Sanatorios y clínicas', array['Clínica', 'Sanatorio'], 4, true),
+      ('Consultorios médicos', array['Centro Médico', 'Consultorios'], 4, true),
+      ('Farmacia, herboristería y homeopatía', array['Farmacia'], 4, false),
+      ('Establecimientos geriátricos', array['Residencia', 'Hogar'], 3, true),
+      ('Hoteles para residencia transitoria', array['Hotel', 'Hostel'], 4, true),
+      ('Viviendas en consorcios (espacios comunes)', array['Edificio', 'Consorcio'], 6, true),
+      ('Gimnasios', array['Gimnasio'], 2, true),
+      ('Club deportivo y social (no incluye cantinas o similar)', array['Club'], 2, true),
+      ('Cines', array['Cine'], 2, true),
+      ('Oficinas de servicios personales en general', array['Oficinas', 'Estudio'], 4, true),
       ('Estaciones de servicio', array['Estación de Servicio'], 2, false),
-      ('Depósitos y distribuidoras de alimentos', array['Distribuidora', 'Depósito'], 3, true),
-      ('Terminales y estaciones', array['Terminal'], 1, true)
+      ('Alimentación en general', array['Distribuidora', 'Depósito'], 3, true),
+      ('Terminales de transporte de pasajeros y playas', array['Terminal'], 1, true)
     ) as t (rubro, prefijos, cantidad, tanque)
   loop
     for i in 1..r.cantidad loop

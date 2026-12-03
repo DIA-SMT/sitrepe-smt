@@ -14,7 +14,7 @@ export type GrupoRubro = (typeof GRUPOS_RUBRO)[number];
 
 export const DESCRIPCION_GRUPO: Record<GrupoRubro, string> = {
   Comercio: "Locales comerciales, depósitos y venta de alimentos.",
-  "Cultura y esparcimiento": "Cines, teatros, clubes, salones y espacios recreativos.",
+  "Cultura y esparcimiento": "Cultura, culto y esparcimiento: cines, clubes, boliches, restaurantes, museos y templos.",
   Educación: "Establecimientos educativos de todos los niveles.",
   Residencia: "Viviendas colectivas, hoteles, hogares y residencias.",
   Sanidad: "Hospitales, clínicas, consultorios y establecimientos de salud.",

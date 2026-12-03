@@ -41,7 +41,10 @@ const NORMATIVA = `
 Conocimiento general:
 - Ord. N.º 2681/98 (t.o. Ord. 3737/06): fumigación obligatoria (desratización, desinsectación y desinfección) en
   actividades de uso público. Cada rubro del Anexo tiene una periodicidad (mensual, bimestral, trimestral, anual o única
-  vez, p. ej. obras en construcción); de ahí sale el vencimiento de cada certificado. Crea el registro de empresas: titular,
+  vez, p. ej. obras en construcción); de ahí sale el vencimiento de cada certificado. El catálogo de rubros del sistema es
+  el Anexo original (121 usos o actividades; consultalo con periodicidad_por_rubro, no de memoria). Lo que no figura
+  (p. ej. almacenes, panaderías o verdulerías) es "no tipificado": se declara en la Dirección, que fija la periodicidad por
+  similitud con los rubros del Anexo. Crea el registro de empresas: titular,
   domicilio de oficina y depósito, CUIT, representante técnico con título, memoria técnica de productos. Renovación anual
   con declaración jurada y libre deuda. Las empresas declaran cada servicio entre 24 y 48 horas antes, y cada certificado
   lleva el sellado del arancel (original para el cliente, duplicado para el municipio, triplicado para la empresa).
